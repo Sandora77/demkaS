@@ -32,7 +32,7 @@ namespace ChampuridzeDemo
             string newPassword = txtNewPassword.Password;
             string ConfirmPassword = txtConfirmPassword.Password;
 
-            if (string.IsNullOrEmpty(currentPassword) || string.IsNullOrEmpty(newPassword) || string.IsNullOrEmpty(ConfirmPassword))
+            if (string.IsNullOrWhiteSpace(currentPassword) || string.IsNullOrWhiteSpace(newPassword) || string.IsNullOrWhiteSpace(ConfirmPassword))
 
             {
                 MessageBox.Show("Все поля обязательны к заполнению.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -50,7 +50,7 @@ namespace ChampuridzeDemo
                 using (var context = new ChampuridzeDemoEntities())
                 {
                     var user = context.Users.FirstOrDefault(u => u.id == _userId);
-                    if (user != null)
+                    if (user == null)
                     {
                         MessageBox.Show("Пользователь не найден", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
@@ -65,6 +65,7 @@ namespace ChampuridzeDemo
 
                     context.SaveChanges();
                     MessageBox.Show("Пароль успешно изменен.", "Успех", MessageBoxButton.OK, MessageBoxImage.Error);
+                    this.Close();
                 }
             }
             catch (Exception ex)

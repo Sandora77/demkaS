@@ -52,10 +52,10 @@ namespace ChampuridzeDemo
                 firstname = firstName,
                 lastname = lastName,
                 username = username,
-                email = email,
+        
                 password = password,
                 role = role,
-                IsFirstLogin = false,
+                IsFirstLogin = true,
                 FailedLoginAttempts = 0
 
             };

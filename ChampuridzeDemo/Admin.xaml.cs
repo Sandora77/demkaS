@@ -37,7 +37,7 @@ namespace ChampuridzeDemo
         }
 
 
-        private async void AddUser_Click(object sender, RoutedEventArgs e)
+        private async void BtnAddUser_Click(object sender, RoutedEventArgs e)
         {
             var newUserWindow = new AddUserWindow();
             if (newUserWindow.ShowDialog() == true && newUserWindow.NewUser != null)
@@ -75,25 +75,39 @@ namespace ChampuridzeDemo
             }
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void BtnDelit_Click(object sender, RoutedEventArgs e)
         {
+            if (Users.SelectedItem is Users selectedUser)
+            {
+                using (var context = new ChampuridzeDemoEntities())
+                {
+                    var userToDelete = context.Users.FirstOrDefault(u  => u.id == selectedUser.id);
+                    if (userToDelete != null)
+                    {
+                        context.Users.Remove(userToDelete);
+                        context.SaveChanges();
 
-        }
-        private void DataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
+                        Users.ItemsSource = context.Users.ToList();
 
+                    }
+                    else
+                    {
+                        MessageBox.Show("Пользователи не найден в базе данных.");
+                    }
+                }
+            }
         }
-        private void BtnAddUser_Click(object sender, RoutedEventArgs e)
-        {
 
-        }
-        private void BtnUnlock_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
         private void BtnSaveChanges_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+       
+        private void BtnUnlock_Click(object sender, RoutedEventArgs e)
         {
 
         }
     }
 }
+

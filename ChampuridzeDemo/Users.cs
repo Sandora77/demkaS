@@ -19,8 +19,6 @@ namespace ChampuridzeDemo
         public string firstname { get; set; }
         public string username { get; set; }
         public string role { get; set; }
-
-        public string email { get; set; }
         public string password { get; set; }
         public Nullable<bool> IsLocked { get; set; }
         public Nullable<bool> IsFirstLogin { get; set; }

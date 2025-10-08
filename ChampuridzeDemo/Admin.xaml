@@ -15,63 +15,74 @@
     <Grid>
         <DataGrid x:Name="Users" 
                   Margin="21,25,25,68" 
-                  AutoGenerateColumns="True"
+                  AutoGenerateColumns="False"
                   CanUserAddRows="False"
                   IsReadOnly="False"
-                  SelectionMode="Single"
-                  SelectionChanged="DataGrid_SelectionChanged">
+                  SelectionMode="Single">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" />
-                <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}" />
-                <DataGridTextColumn Header="Роль" Binding="{Binding Role}" />
-                <DataGridTextColumn Header="Логин" Binding="{Binding Login}" />
-                <DataGridCheckBoxColumn Header="Заблокирован" Binding="{Binding IsBlocked}" />
+                <DataGridTextColumn Header="Фамилия" Binding="{Binding lastname}" />
+                <DataGridTextColumn Header="Имя" Binding="{Binding firstname}" />
+                <DataGridTextColumn Header="Роль" Binding="{Binding role}" />
+                <DataGridTextColumn Header="Логин" Binding="{Binding username}" />
+                <DataGridCheckBoxColumn Header="Заблокирован" Binding="{Binding IsLocked}" />
             </DataGrid.Columns>
         </DataGrid>
         <Button Content="Добавить пользователя"
-                Width="180"
+                Width="148"
                 Background="#d2b7e5"
                 BorderBrush="#d2b7e5"
                 Foreground="#FFFFFF"
                 FontWeight="Bold"
                 HorizontalAlignment="Left"
                 Cursor="Hand"
-                Margin="67,0,0,25"
+                Margin="21,0,0,25"
                 VerticalAlignment="Bottom"
                 BorderThickness="0"
                 Click="BtnAddUser_Click" Height="28"/>
 
         <Button Content="Разблокировать"
-                Width="180"
-                Background="#d2b7e5"
-                 BorderBrush="#d2b7e5"
-                Foreground="#FFFFFF"
-                FontWeight="Bold"
-                HorizontalAlignment="Center"
-                Cursor="Hand"
-                Margin="0,381,0,0"
-                VerticalAlignment="Top"
-                BorderThickness="0"
-                Click="BtnUnlock_Click" Height="28"/>
-
-        <Button Content="Сохранить изменения"
-                Width="180"
+                Width="148"
                 Background="#d2b7e5"
                  BorderBrush="#d2b7e5"
                 Foreground="#FFFFFF"
                 FontWeight="Bold"
                 HorizontalAlignment="Left"
                 Cursor="Hand"
-                Margin="562,0,0,25"
+                Margin="205,381,0,0"
+                VerticalAlignment="Top"
+                BorderThickness="0"
+                Click="BtnUnlock_Click" Height="28"/>
+
+        <Button Content="Сохранить изменения"
+                Width="148"
+                Background="#d2b7e5"
+                 BorderBrush="#d2b7e5"
+                Foreground="#FFFFFF"
+                FontWeight="Bold"
+                HorizontalAlignment="Left"
+                Cursor="Hand"
+                Margin="625,0,0,25"
                 VerticalAlignment="Bottom"
                 BorderThickness="0"
                 Click="BtnSaveChanges_Click" Height="28"/>
+        <Button Content="Удалить пользователя"
+            Width="148"
+            Background="#d2b7e5"
+            BorderBrush="#d2b7e5"
+            Foreground="#FFFFFF"
+            FontWeight="Bold"
+            HorizontalAlignment="Left"
+            Cursor="Hand"
+            Margin="413,0,0,25"
+            VerticalAlignment="Bottom"
+            BorderThickness="0"
+            Click="BtnDelit_Click" Height="28"/>
     </Grid>
 </Window>
-        
-        
-        
-                <!--Title="Панель администратора" Height="450" Width="800">
+
+
+
+<!--Title="Панель администратора" Height="450" Width="800">
     <Window.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
             <GradientStop Color="#FFDAB9" Offset="0.0"/>
